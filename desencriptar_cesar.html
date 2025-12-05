@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descencriptar Cesar</title>
+
+    <script>
+        function cargarArchivo(){
+            document.getElementById("inputArchivo").addEventListener("change",function(event){
+                const file = event.target.files[0]; //Da el nombre del archivo seleccionado.
+                if (file){
+                    const lector = new FileReader();
+                    lector.onload = function(e){
+                        const contenido = e.target.result;
+                        document.getElementById("txtAreaEncripted").value = contenido;
+                    } 
+                    // Manejamos errores.
+                    lector.onerror = function(e){
+                        alert("Error al leer el archivo.");
+                        console.error(e);
+                    };
+                    lector.readAsText(file);
+                }
+            });
+
+            // Alternativa: detectar cuando se cierra el diálogo
+            document.getElementById("inputArchivo").addEventListener("cancel", function(){
+                alert("Selección cancelada");
+            });
+        }
+    </script>
+
+</head>
+<body onload="cargarArchivo()">
+    <h1>Algoritmo de desencriptado de Julio Cesar</h1>
+    <p style="display: inline; vertical-align: top;">
+        Mensaje encriptado: 
+    </p>
+    <textarea name="" id="txtAreaEncripted" rows="20" style="resize: none; width: 80%;" disabled>
+    </textarea>
+    <br>
+    key:
+    <br>
+    <select name="" id="key1" disabled></select>
+    <select name="" id="key2" disabled></select>
+    <select name="" id="key3" disabled></select>
+    <select name="" id="key4" disabled></select>
+    <select name="" id="key5" disabled></select>
+    <select name="" id="key6" disabled></select>
+    <br>
+    <br>
+    <input type="button" value="Ejemplo" onclick="">
+    <input type="button" value="Descencriptar" onclick="">
+    <input type="file" id="inputArchivo" style="display: none;">
+    <input type="button" value="Cargar archivo" onclick="document.getElementById('inputArchivo').click();">
+    <input type="button" value="Cargar Keys" onclick="">
+    <br>
+    <br>
+        <p style="display: inline; vertical-align: top;">
+        Mensaje Descencriptado: 
+    </p>
+    <textarea name="" id="txtAreaEncript" rows="20" style="resize: none; width: 80%;" onkeyup="convertirMayus(this)" 
+            onkeydown="validarContenido(event)"></textarea>
+</body>
+</body>
+</html>
